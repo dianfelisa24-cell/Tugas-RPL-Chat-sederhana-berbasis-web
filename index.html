@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chat</title>
+</head>
+<body>
+
+<h2>Chat Sederhana</h2>
+
+<div id="a"></div>
+
+<input type="text" id="b">
+<button onclick="c()">Kirim</button>
+
+<script>
+function c(){
+    var x = document.getElementById("b").value;
+    
+    if(x != ""){
+        document.getElementById("a").innerHTML += "<p>"+x+"</p>";
+        document.getElementById("b").value = "";
+    }
+}
+</script>
+
+</body>
+</html>

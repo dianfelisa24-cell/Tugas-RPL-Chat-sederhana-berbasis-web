@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>WhatsApp Clean</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #ece5dd;
+}
+
+.container {
+    width: 400px;
+    height: 600px;
+    margin: 20px auto;
+    background: #efeae2;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    background: #075e54;
+    color: white;
+    padding: 15px;
+}
+
+.chat {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+}
+
+.msg {
+    padding: 10px;
+    margin: 5px;
+    border-radius: 10px;
+    max-width: 70%;
+}
+
+.sent {
+    background: #dcf8c6;
+    margin-left: auto;
+}
+
+.input {
+    display: flex;
+    padding: 10px;
+}
+
+input {
+    flex: 1;
+    padding: 10px;
+}
+
+button {
+    background: #25d366;
+    border: none;
+    color: white;
+    padding: 10px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">WhatsApp Clean</div>
+
+    <div class="chat" id="chatBox"></div>
+
+    <div class="input">
+        <input id="messageInput" placeholder="Ketik pesan">
+        <button onclick="handleSend()">Kirim</button>
+    </div>
+
+</div>
+
+<script>
+
+// CLEAN CODE
+function sendMessage(messageText) {
+    if (!isValid(messageText)) {
+        alert("Pesan kosong");
+        return;
+    }
+
+    const message = createMessage(messageText);
+    displayMessage(message);
+}
+
+function isValid(text) {
+    return text.trim() !== "";
+}
+
+function createMessage(text) {
+    return {
+        text: text,
+        time: new Date()
+    };
+}
+
+function displayMessage(message) {
+    const chatBox = document.getElementById("chatBox");
+
+    const el = document.createElement("div");
+    el.classList.add("msg", "sent");
+    el.innerText = message.text;
+
+    chatBox.appendChild(el);
+}
+
+// UI handler
+function handleSend() {
+    const input = document.getElementById("messageInput");
+    sendMessage(input.value);
+    input.value = "";
+}
+
+</script>
+
+</body>
+</html>
